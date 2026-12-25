@@ -1,15 +1,17 @@
 export type Locale = 'en' | 'ua';
+export type ProjectFilter = 'all' | 'figma' | 'saas' | 'ecommerce';
 
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  filterGroup: Exclude<ProjectFilter, 'all'>;
   summary: string;
   architectureNote: string;
   stack: string[];
   metrics: string;
   repoUrl: string;
-  demoRoute?: 'pulsemetrics' | 'linearity' | 'nordcraft';
+  demoRoute?: 'aether' | 'velour' | 'kinetix' | 'pulsemetrics' | 'linearity' | 'nordcraft';
   externalDemoUrl?: string;
 }
 
@@ -39,6 +41,7 @@ export interface TranslationSchema {
     liveDemo: string;
     sourceCode: string;
     architectureLabel: string;
+    filters: { id: ProjectFilter; label: string }[];
     items: ProjectItem[];
   };
   engineering: {
@@ -91,12 +94,12 @@ export const translations: Record<Locale, TranslationSchema> = {
       available: 'Available for projects',
     },
     hero: {
-      eyebrow: 'FRONTEND ENGINEER · REACT · TYPESCRIPT · SCSS',
+      eyebrow: 'FRONTEND ENGINEER · FIGMA TO CODE · REACT · TYPESCRIPT',
       titleLine1: 'Predictable code.',
       titleLine2: 'Sharp interfaces.',
       subtitle:
-        'I engineer fast, maintainable React & TypeScript web applications — from SaaS dashboards and interactive tools to high-converting commercial sites with custom SCSS design systems.',
-      primaryCta: 'Explore Interactive Demos',
+        'I build pixel-accurate Figma-to-code sites, luxury e-commerce storefronts, and high-performance React & TypeScript SaaS applications using modular SCSS design systems.',
+      primaryCta: 'Explore 6 Live Demos',
       secondaryCta: 'Start a Project',
       stats: [
         { value: '100%', label: 'Strict TypeScript' },
@@ -105,21 +108,70 @@ export const translations: Record<Locale, TranslationSchema> = {
         { value: '24h', label: 'Iteration Speed' },
       ],
       cardRole: 'Independent Frontend Engineer',
-      cardFocus: 'React · TypeScript · SCSS Modules · REST & SDKs',
+      cardFocus: 'Figma to Code · React · TypeScript · SCSS Modules',
     },
     projects: {
       eyebrow: 'SELECTED WORK',
-      title: 'Production-grade builds you can test live',
+      title: 'High-ticket builds you can test live',
       subtitle:
-        'Each case includes a full interactive application built with strict TypeScript and scoped SCSS Modules, plus clean repository source on GitHub.',
+        'Every showcase is built with strict TypeScript and modular SCSS from scratch — click any card to inspect the interactive production build or open its repository.',
       liveDemo: 'Launch Live Demo',
       sourceCode: 'GitHub Repo',
       architectureLabel: 'Architecture',
+      filters: [
+        { id: 'all', label: 'All (7)' },
+        { id: 'figma', label: 'Figma to Code' },
+        { id: 'ecommerce', label: 'E-Commerce' },
+        { id: 'saas', label: 'SaaS & Apps' },
+      ],
       items: [
+        {
+          id: 'aether',
+          title: 'Aether — Private Banking & Treasury Platform',
+          category: 'Figma to Code · FinTech',
+          filterGroup: 'figma',
+          summary:
+            'Enterprise corporate banking flagship site featuring an interactive metal card finish selector (Obsidian / Titanium / Carbon), multi-currency treasury yield simulator, and annual/monthly tier billing.',
+          architectureNote:
+            'Pixel-accurate responsive grid, zero external image bloat (pure CSS metallic shaders), and memoized multi-currency FX math.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Figma to Code'],
+          metrics: 'Enterprise FinTech UI · Real-time FX simulator',
+          repoUrl: 'https://github.com/nexo-en/aether-fintech',
+          demoRoute: 'aether',
+        },
+        {
+          id: 'velour',
+          title: 'Velour Atelier — Luxury Minimalist Storefront',
+          category: 'Figma to Code · E-Commerce',
+          filterGroup: 'ecommerce',
+          summary:
+            'Editorial luxury retail storefront with category filtering, per-item size/variant selectors, slide-out Shopping Bag drawer, live quantity updates, promo code engine (ATELIER10), and persistent cart state.',
+          architectureNote:
+            'Decoupled cart state persisted in localStorage, strict product/SKU typing, and mobile-first drawer accessibility.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Cart Engine'],
+          metrics: 'Persistent bag · Promo code & express checkout',
+          repoUrl: 'https://github.com/nexo-en/velour-ecommerce',
+          demoRoute: 'velour',
+        },
+        {
+          id: 'kinetix',
+          title: 'Kinetix — Enterprise AI Platform & API Showcase',
+          category: 'Figma to Code · B2B SaaS',
+          filterGroup: 'figma',
+          summary:
+            'High-conversion B2B AI SaaS landing page featuring a multi-language API code explorer (TypeScript / Python / cURL) with simulated live JSON schema test runs, usage ROI calculator, and FAQ accordion.',
+          architectureNote:
+            'Clean component boundaries, interactive developer-docs UI patterns, and crisp editorial typography scales.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'B2B SaaS'],
+          metrics: 'Live API playground · Interactive volume pricing',
+          repoUrl: 'https://github.com/nexo-en/kinetix-ai-saas',
+          demoRoute: 'kinetix',
+        },
         {
           id: 'pulsemetrics',
           title: 'PulseMetrics — SaaS Analytics & Billing',
           category: 'SaaS Dashboard',
+          filterGroup: 'saas',
           summary:
             'Real-time revenue monitoring dashboard featuring timeframe switching, custom responsive SVG charts with hover telemetry, searchable & sortable transaction ledger, and instant CSV export.',
           architectureNote:
@@ -133,10 +185,11 @@ export const translations: Record<Locale, TranslationSchema> = {
           id: 'linearity',
           title: 'Linearity — Sprint & Kanban Workspace',
           category: 'Productivity Web App',
+          filterGroup: 'saas',
           summary:
             'Minimalist engineering task board inspired by Linear with native HTML5 drag-and-drop across workflow columns, inline task creation, priority/tag filtering, live search, and persistent storage.',
           architectureNote:
-            'Immutable board reducer pattern, reusable localStorage hook, keyboard-friendly focus flow, and scoped CSS Modules.',
+            'Immutable board updates, reusable localStorage hook, mobile fallback controls, and scoped CSS Modules.',
           stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Drag & Drop API'],
           metrics: 'Persistent client state · Fluid 60fps transitions',
           repoUrl: 'https://github.com/nexo-en/linearity-kanban',
@@ -145,7 +198,8 @@ export const translations: Record<Locale, TranslationSchema> = {
         {
           id: 'nordcraft',
           title: 'NordCraft — Studio & Project Estimator',
-          category: 'Commercial Landing',
+          category: 'Figma to Code · Architecture',
+          filterGroup: 'figma',
           summary:
             'Architectural & construction studio experience featuring an interactive cost and timeline estimator with area sliders, finish tiers, engineering add-ons, and real-time quote breakdown.',
           architectureNote:
@@ -159,6 +213,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           id: 'live-showcase',
           title: 'Commercial Interactive Web Experience',
           category: 'Deployed Production Site',
+          filterGroup: 'figma',
           summary:
             'Live deployed modern web showcase demonstrating responsive layout engineering, smooth visual transitions, and clean production bundling on Netlify CDN.',
           architectureNote:
@@ -185,10 +240,10 @@ export const translations: Record<Locale, TranslationSchema> = {
         },
         {
           code: '02',
-          title: 'SCSS Design Systems & Scoped Modules',
+          title: 'Pixel-Perfect Figma to SCSS Systems',
           description:
-            'Centralized spacing, color, and typography tokens paired with SCSS Modules and responsive mixins so designs stay pixel-accurate without global style collisions.',
-          tags: ['SCSS Tokens', 'CSS Modules', 'Mobile-First'],
+            'Centralized spacing, color, and typography tokens paired with SCSS Modules and responsive mixins so Figma designs translate accurately without style leaks.',
+          tags: ['Figma to Code', 'SCSS Tokens', 'Mobile-First'],
         },
         {
           code: '03',
@@ -208,16 +263,16 @@ export const translations: Record<Locale, TranslationSchema> = {
     },
     process: {
       eyebrow: 'WORKFLOW',
-      title: 'From brief to production in clear milestones',
+      title: 'From Figma & brief to production in clear milestones',
       steps: [
         {
           num: '01',
           title: 'Scope & Architecture',
-          description: 'Review mockups, requirements, and edge cases to agree on exact timeline and deliverables.',
+          description: 'Review Figma mockups, requirements, and edge cases to agree on exact timeline and deliverables.',
         },
         {
           num: '02',
-          title: 'Core UI & System Setup',
+          title: 'Design Tokens & Core Layout',
           description: 'Establish SCSS design tokens, strict TypeScript types, and responsive layout foundation.',
         },
         {
@@ -234,7 +289,7 @@ export const translations: Record<Locale, TranslationSchema> = {
     },
     contact: {
       eyebrow: 'CONTACT',
-      title: 'Have a product, dashboard, or landing page in mind?',
+      title: 'Have a Figma design, SaaS product, or landing page?',
       subtitle:
         'Send a brief description of your task, stack, or deadline — I respond quickly with a concrete plan and transparent estimate.',
       nameLabel: 'Your Name / Company',
@@ -242,7 +297,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       contactLabel: 'Telegram or Email',
       contactPlaceholder: '@username or you@domain.com',
       briefLabel: 'Project Details',
-      briefPlaceholder: 'Tell me about the product, timeline, or design link...',
+      briefPlaceholder: 'Tell me about the product, timeline, or Figma link...',
       submit: 'Send Inquiry',
       sentTitle: 'Brief recorded',
       sentDescription:
@@ -271,12 +326,12 @@ export const translations: Record<Locale, TranslationSchema> = {
       available: 'Відкрито до проєктів',
     },
     hero: {
-      eyebrow: 'FRONTEND ENGINEER · REACT · TYPESCRIPT · SCSS',
+      eyebrow: 'FRONTEND ENGINEER · VERSTKA Z FIGMA · REACT · TYPESCRIPT',
       titleLine1: 'Передбачуваний код.',
       titleLine2: 'Чіткі інтерфейси.',
       subtitle:
-        'Розробляю швидкі та масштабовані вебзастосунки на React і TypeScript — від SaaS-дашбордів і вебсервісів до сучасних комерційних сайтів із модульною SCSS-архітектурою.',
-      primaryCta: 'Відкрити живі демо',
+        'Виконую pixel-perfect верстку з Figma, створюю преміальні інтернет-магазини, SaaS-платформи й дашборди на React, TypeScript та модульному SCSS.',
+      primaryCta: 'Відкрити 6 живих демо',
       secondaryCta: 'Обговорити проєкт',
       stats: [
         { value: '100%', label: 'Строгий TypeScript' },
@@ -285,21 +340,70 @@ export const translations: Record<Locale, TranslationSchema> = {
         { value: '24 год', label: 'Швидкі ітерації' },
       ],
       cardRole: 'Незалежний Frontend-розробник',
-      cardFocus: 'React · TypeScript · SCSS Modules · REST & SDK',
+      cardFocus: 'Figma to Code · React · TypeScript · SCSS Modules',
     },
     projects: {
       eyebrow: 'ВИБРАНІ РОБОТИ',
-      title: 'Проєкти, які можна протестувати прямо зараз',
+      title: 'Проєкти рівня продакшн, які можна протестувати вживу',
       subtitle:
-        'Кожен кейс — це повноцінний інтерактивний застосунок на строгому TypeScript і SCSS Modules із чистим вихідним кодом на GitHub.',
+        'Кожен кейс розроблений на строгому TypeScript і SCSS Modules з нуля — відкрийте інтерактивне демо прямо в браузері або перегляньте код на GitHub.',
       liveDemo: 'Запустити демо',
       sourceCode: 'Код на GitHub',
       architectureLabel: 'Архітектура',
+      filters: [
+        { id: 'all', label: 'Усі (7)' },
+        { id: 'figma', label: 'Верстка з Figma' },
+        { id: 'ecommerce', label: 'E-Commerce' },
+        { id: 'saas', label: 'SaaS і Застосунки' },
+      ],
       items: [
+        {
+          id: 'aether',
+          title: 'Aether — Корпоративний фінтех та Private Banking',
+          category: 'Верстка з Figma · FinTech',
+          filterGroup: 'figma',
+          summary:
+            'Флагманський сайт корпоративного банкінгу з інтерактивним вибором покриття металевої картки (Obsidian / Titanium / Carbon), мультивалютним калькулятором дохідності та перемикачем тарифів.',
+          architectureNote:
+            'Точна адаптивна сітка за Figma, металеві градієнти на чистому CSS без важкої графіки та мемоїзована валютна логіка.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Figma to Code'],
+          metrics: 'Enterprise FinTech UI · Живий FX-симулятор',
+          repoUrl: 'https://github.com/nexo-en/aether-fintech',
+          demoRoute: 'aether',
+        },
+        {
+          id: 'velour',
+          title: 'Velour Atelier — Люксовий мінімалістичний E-Commerce',
+          category: 'Верстка з Figma · E-Commerce',
+          filterGroup: 'ecommerce',
+          summary:
+            'Редакційний інтернет-магазин із фільтрацією колекцій, вибором розмірів і варіантів на картці, висувним кошиком, керуванням кількістю, промокодом (ATELIER10) та збереженням у localStorage.',
+          architectureNote:
+            'Ізольований стан кошика в localStorage, строга типізація SKU/варіантів та мобільний drawer-інтерфейс.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Cart Engine'],
+          metrics: 'Збереження кошика · Промокоди та чекаут',
+          repoUrl: 'https://github.com/nexo-en/velour-ecommerce',
+          demoRoute: 'velour',
+        },
+        {
+          id: 'kinetix',
+          title: 'Kinetix — B2B AI SaaS-платформа та інспектор API',
+          category: 'Верстка з Figma · B2B SaaS',
+          filterGroup: 'figma',
+          summary:
+            'Комерційний B2B SaaS-лендінг із перемикачем прикладів API (TypeScript / Python / cURL) і симуляцією живої JSON-відповіді, калькулятором обсягу запитів і FAQ-акордеоном.',
+          architectureNote:
+            'Чиста модульна архітектура, патерни developer-документації та сучасна типографічна шкала.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'B2B SaaS'],
+          metrics: 'Інтерактивний API-блок · Калькулятор тарифів',
+          repoUrl: 'https://github.com/nexo-en/kinetix-ai-saas',
+          demoRoute: 'kinetix',
+        },
         {
           id: 'pulsemetrics',
           title: 'PulseMetrics — SaaS-аналітика та білінг',
           category: 'SaaS Дашборд',
+          filterGroup: 'saas',
           summary:
             'Панель моніторингу виручки з перемиканням періодів, адаптивними SVG-графіками з інтерактивними підказками, пошуком і сортуванням транзакцій та миттєвим експортом у CSV.',
           architectureNote:
@@ -313,10 +417,11 @@ export const translations: Record<Locale, TranslationSchema> = {
           id: 'linearity',
           title: 'Linearity — Kanban-дошка для спринтів',
           category: 'Вебзастосунок',
+          filterGroup: 'saas',
           summary:
             'Мінімалістична дошка задач у стилі Linear із нативним drag-and-drop між колонками, швидким створенням карток, фільтрацією за пріоритетом і тегами, пошуком та збереженням стану.',
           architectureNote:
-            'Імутабельне керування станом, кастомний хук localStorage, зручна навігація та ізольовані CSS Modules.',
+            'Імутабельне керування станом, кастомний хук localStorage, зручна мобільна навігація та ізольовані CSS Modules.',
           stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Drag & Drop API'],
           metrics: 'Локальне збереження · Плавні 60fps переходи',
           repoUrl: 'https://github.com/nexo-en/linearity-kanban',
@@ -325,7 +430,8 @@ export const translations: Record<Locale, TranslationSchema> = {
         {
           id: 'nordcraft',
           title: 'NordCraft — Студія та калькулятор вартості',
-          category: 'Комерційний лендінг',
+          category: 'Верстка з Figma · Архітектура',
+          filterGroup: 'figma',
           summary:
             'Сайт архітектурно-будівельної студії з інтерактивним калькулятором бюджету й термінів: вибір типу об’єкта, слайдер площі, рівень оздоблення, додаткові опції та деталізований розрахунок.',
           architectureNote:
@@ -339,6 +445,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           id: 'live-showcase',
           title: 'Комерційний інтерактивний вебпроєкт',
           category: 'Опублікований сайт',
+          filterGroup: 'figma',
           summary:
             'Живий опублікований проєкт, що демонструє сучасну адаптивну верстку, плавні візуальні переходи та чисту продакшн-збірку на Netlify CDN.',
           architectureNote:
@@ -365,10 +472,10 @@ export const translations: Record<Locale, TranslationSchema> = {
         },
         {
           code: '02',
-          title: 'SCSS дизайн-система та CSS Modules',
+          title: 'Pixel-Perfect верстка з Figma на SCSS',
           description:
             'Єдині токени кольорів, відступів і типографіки в поєднанні зі скоупованими SCSS Modules та адаптивними міксинами без конфліктів стилів.',
-          tags: ['SCSS Tokens', 'CSS Modules', 'Mobile-First'],
+          tags: ['Figma to Code', 'SCSS Tokens', 'Mobile-First'],
         },
         {
           code: '03',
@@ -388,16 +495,16 @@ export const translations: Record<Locale, TranslationSchema> = {
     },
     process: {
       eyebrow: 'ЕТАПИ РОБОТИ',
-      title: 'Від ТЗ до запуску без зайвої бюрократії',
+      title: 'Від Figma-макета до релізу без зайвої бюрократії',
       steps: [
         {
           num: '01',
           title: 'Аналіз і архітектура',
-          description: 'Розбираємо макети, вимоги й нюанси, фіксуємо чіткі терміни та етапи здачі.',
+          description: 'Розбираємо макети Figma, вимоги й нюанси, фіксуємо чіткі терміни та етапи здачі.',
         },
         {
           num: '02',
-          title: 'Дизайн-система й основа',
+          title: 'Токени й основа інтерфейсу',
           description: 'Закладаємо SCSS-токени, типізацію TypeScript і базову адаптивну сітку.',
         },
         {
@@ -414,7 +521,7 @@ export const translations: Record<Locale, TranslationSchema> = {
     },
     contact: {
       eyebrow: 'ЗВ’ЯЗОК',
-      title: 'Потрібен сайт, вебзастосунок або дашборд?',
+      title: 'Маєте макет у Figma, SaaS-продукт чи магазин?',
       subtitle:
         'Коротко опишіть задачу, стек або бажані терміни — відповім швидко з чітким планом реалізації та прозорою оцінкою.',
       nameLabel: 'Ім’я або компанія',
@@ -422,7 +529,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       contactLabel: 'Telegram або Email',
       contactPlaceholder: '@username або you@domain.com',
       briefLabel: 'Деталі проєкту',
-      briefPlaceholder: 'Розкажіть про завдання, терміни або посилання на макет...',
+      briefPlaceholder: 'Розкажіть про завдання, терміни або посилання на Figma...',
       submit: 'Надіслати запит',
       sentTitle: 'Запит збережено',
       sentDescription:

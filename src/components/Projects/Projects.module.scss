@@ -13,9 +13,46 @@
   @include container;
 }
 
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
 .header {
-  max-width: 660px;
-  margin-bottom: 48px;
+  max-width: 620px;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterBtn {
+  padding: 7px 14px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  background: $bg-elevated;
+  font-family: $font-mono;
+  font-size: 11.5px;
+  color: $text-secondary;
+  transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    border-color: $border-medium;
+    color: $text-primary;
+  }
+}
+
+.filterActive {
+  background: $accent-white;
+  color: $bg-primary;
+  border-color: $accent-white;
+  font-weight: 600;
 }
 
 .eyebrow {

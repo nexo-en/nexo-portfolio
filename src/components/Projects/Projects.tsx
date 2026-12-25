@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github, Layers, Play } from 'lucide-react';
+import { useState } from 'react';
 import type { DemoRoute } from '../../hooks/useHashRoute';
-import type { TranslationSchema } from '../../i18n/translations';
+import type { ProjectFilter, TranslationSchema } from '../../i18n/translations';
 import styles from './Projects.module.scss';
 
 interface ProjectsProps {
@@ -9,17 +10,37 @@ interface ProjectsProps {
 }
 
 export function Projects({ t, onOpenDemo }: ProjectsProps) {
+  const [filter, setFilter] = useState<ProjectFilter>('all');
+
+  const visibleItems =
+    filter === 'all' ? t.items : t.items.filter((item) => item.filterGroup === filter);
+
   return (
     <section id="projects" className={styles.section}>
       <div className={styles.container}>
-        <div className={styles.header}>
-          <span className={styles.eyebrow}>{t.eyebrow}</span>
-          <h2 className={styles.title}>{t.title}</h2>
-          <p className={styles.subtitle}>{t.subtitle}</p>
+        <div className={styles.headerRow}>
+          <div className={styles.header}>
+            <span className={styles.eyebrow}>{t.eyebrow}</span>
+            <h2 className={styles.title}>{t.title}</h2>
+            <p className={styles.subtitle}>{t.subtitle}</p>
+          </div>
+
+          <div className={styles.filterPills} role="tablist" aria-label="Project categories">
+            {t.filters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`${styles.filterBtn} ${filter === item.id ? styles.filterActive : ''}`}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className={styles.grid}>
-          {t.items.map((project, index) => (
+          {visibleItems.map((project, index) => (
             <article key={project.id} className={styles.card}>
               <div className={styles.cardTop}>
                 <span className={styles.category}>{project.category}</span>

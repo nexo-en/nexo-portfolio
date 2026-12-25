@@ -1,9 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
 
-export type DemoRoute = 'home' | 'pulsemetrics' | 'linearity' | 'nordcraft';
+export type DemoRoute =
+  | 'home'
+  | 'aether'
+  | 'velour'
+  | 'kinetix'
+  | 'pulsemetrics'
+  | 'linearity'
+  | 'nordcraft';
 
 function parseHash(): DemoRoute {
   const hash = window.location.hash.replace(/^#\/?/, '');
+  if (hash === 'demo/aether') return 'aether';
+  if (hash === 'demo/velour') return 'velour';
+  if (hash === 'demo/kinetix') return 'kinetix';
   if (hash === 'demo/pulsemetrics') return 'pulsemetrics';
   if (hash === 'demo/linearity') return 'linearity';
   if (hash === 'demo/nordcraft') return 'nordcraft';

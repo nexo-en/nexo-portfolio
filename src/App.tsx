@@ -4,15 +4,21 @@ import { Engineering } from './components/Engineering/Engineering';
 import { Hero } from './components/Hero/Hero';
 import { Navbar } from './components/Navbar/Navbar';
 import { Projects } from './components/Projects/Projects';
+import { AetherFintechDemo } from './demos/AetherFintechDemo';
+import { KinetixAiDemo } from './demos/KinetixAiDemo';
 import { LinearityDemo } from './demos/LinearityDemo';
 import { NordCraftDemo } from './demos/NordCraftDemo';
 import { PulseMetricsDemo } from './demos/PulseMetricsDemo';
+import { VelourEcommerceDemo } from './demos/VelourEcommerceDemo';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { translations, type Locale } from './i18n/translations';
 import styles from './App.module.scss';
 
 const REPO_MAP = {
+  aether: 'https://github.com/nexo-en/aether-fintech',
+  velour: 'https://github.com/nexo-en/velour-ecommerce',
+  kinetix: 'https://github.com/nexo-en/kinetix-ai-saas',
   pulsemetrics: 'https://github.com/nexo-en/pulsemetrics-dashboard',
   linearity: 'https://github.com/nexo-en/linearity-kanban',
   nordcraft: 'https://github.com/nexo-en/nordcraft-studio',
@@ -48,6 +54,9 @@ export function App() {
         </header>
 
         <main>
+          {route === 'aether' && <AetherFintechDemo />}
+          {route === 'velour' && <VelourEcommerceDemo />}
+          {route === 'kinetix' && <KinetixAiDemo />}
           {route === 'pulsemetrics' && <PulseMetricsDemo />}
           {route === 'linearity' && <LinearityDemo />}
           {route === 'nordcraft' && <NordCraftDemo />}

@@ -1,0 +1,465 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include container;
+  padding-top: 36px;
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px;
+  @include card-surface;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.06), transparent 46%),
+    $bg-elevated;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  background: $bg-surface;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $text-secondary;
+  margin-bottom: 18px;
+}
+
+.heroTitle {
+  font-family: $font-display;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.heroSubtitle {
+  font-size: 15.5px;
+  color: $text-secondary;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-muted;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.cardStage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metalCard {
+  aspect-ratio: 1.586 / 1;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  transition: transform $transition-smooth, background $transition-smooth;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -40% -20%;
+    background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.12) 48%, transparent 60%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-3px) rotate(-0.6deg);
+  }
+}
+
+.finish_obsidian {
+  background: linear-gradient(135deg, #16161a 0%, #09090b 52%, #1d1d22 100%);
+  color: #f4f4f5;
+}
+
+.finish_titanium {
+  background: linear-gradient(135deg, #d4d4d8 0%, #71717a 52%, #a1a1aa 100%);
+  color: #09090b;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.finish_carbon {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 4px, transparent 4px 8px),
+    linear-gradient(135deg, #1f1f24 0%, #101013 100%);
+  color: #f4f4f5;
+}
+
+.cardTopRow,
+.cardBottomRow,
+.chipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.cardBrand {
+  font-family: $font-display;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.cardTier {
+  font-family: $font-mono;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+.emvChip {
+  width: 40px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  opacity: 0.5;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.contactless {
+  opacity: 0.7;
+}
+
+.cardNumber {
+  font-family: $font-mono;
+  font-size: clamp(15px, 2vw, 19px);
+  letter-spacing: 0.12em;
+  position: relative;
+  z-index: 1;
+}
+
+.cardBottomRow {
+  small {
+    display: block;
+    font-family: $font-mono;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    opacity: 0.65;
+  }
+
+  strong {
+    font-family: $font-mono;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+}
+
+.finishSwitcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.finishBtn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 12.5px;
+  }
+
+  span {
+    font-size: 11px;
+    color: $text-muted;
+  }
+}
+
+.finishActive {
+  border-color: $accent-white;
+  background: $bg-surface;
+}
+
+.treasurySection,
+.pricingSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 26px;
+    letter-spacing: -0.025em;
+  }
+}
+
+.eyebrow {
+  @include mono-label;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.currencyGroup,
+.billingToggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-elevated;
+
+  button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: $font-mono;
+    font-size: 12px;
+    color: $text-muted;
+  }
+}
+
+.curActive,
+.billActive {
+  background: $accent-white !important;
+  color: $bg-primary !important;
+  font-weight: 600;
+}
+
+.simGrid {
+  @include card-surface;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sliderTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+
+  span {
+    font-size: 13.5px;
+    color: $text-secondary;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 28px;
+  }
+}
+
+.range {
+  width: 100%;
+  accent-color: $accent-white;
+  cursor: pointer;
+}
+
+.rangeMarks {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.yieldMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metricBox {
+  padding: 16px;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  span {
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 22px;
+  }
+}
+
+.emerald {
+  color: $accent-emerald;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planCard {
+  @include card-surface;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.planFeatured {
+  border-color: $border-strong;
+  background: #141418;
+}
+
+.planTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 20px;
+  }
+}
+
+.popularTag {
+  font-family: $font-mono;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: $radius-pill;
+  background: rgba(52, 211, 153, 0.14);
+  color: $accent-emerald;
+}
+
+.planDesc {
+  font-size: 13.5px;
+  color: $text-secondary;
+  margin-bottom: 20px;
+}
+
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 20px;
+
+  strong {
+    font-family: $font-display;
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+
+  span {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 26px;
+  flex: 1;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: $text-secondary;
+
+    svg {
+      color: $accent-emerald;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.planBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: $text-primary;
+
+  &:hover {
+    background: $bg-surface;
+  }
+}
+
+.planBtnPrimary {
+  background: $accent-white;
+  color: $bg-primary;
+  border-color: $accent-white;
+
+  &:hover {
+    background: $accent-white;
+    opacity: 0.92;
+  }
+}

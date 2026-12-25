@@ -1,0 +1,283 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include container;
+  padding-top: 36px;
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px;
+  align-items: center;
+
+  @include respond-below($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  background: $bg-elevated;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $text-secondary;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 15.5px;
+  color: $text-secondary;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid $border-subtle;
+
+  strong {
+    display: block;
+    font-family: $font-display;
+    font-size: 24px;
+  }
+
+  span {
+    font-size: 12px;
+    color: $text-muted;
+  }
+}
+
+.codeCard {
+  @include card-surface;
+  overflow: hidden;
+  background: #0c0c0f;
+}
+
+.codeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid $border-subtle;
+  background: $bg-elevated;
+}
+
+.langTabs {
+  display: inline-flex;
+  gap: 4px;
+
+  button {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-family: $font-mono;
+    font-size: 11.5px;
+    color: $text-muted;
+  }
+}
+
+.tabActive {
+  background: $bg-hover !important;
+  color: $text-primary !important;
+}
+
+.runBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: $accent-white;
+  color: $bg-primary;
+  font-family: $font-mono;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pre {
+  padding: 18px;
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #e4e4e7;
+}
+
+.outputBar {
+  padding: 14px 18px;
+  border-top: 1px solid $border-subtle;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: $font-mono;
+  font-size: 11.5px;
+  color: $accent-emerald;
+}
+
+.jsonOut {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-secondary;
+  overflow-x: auto;
+}
+
+.calcSection {
+  @include card-surface;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: center;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-secondary;
+    margin-bottom: 22px;
+  }
+}
+
+.eyebrow {
+  @include mono-label;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+
+  strong {
+    font-family: $font-mono;
+  }
+}
+
+.slider {
+  width: 100%;
+  accent-color: $accent-white;
+  cursor: pointer;
+}
+
+.calcRight {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calcStat {
+  padding: 16px 18px;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  span {
+    font-size: 13px;
+    color: $text-muted;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 24px;
+  }
+}
+
+.emerald {
+  color: $accent-emerald;
+}
+
+.calcFooter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 11.5px;
+  color: $text-muted;
+}
+
+.faqSection {
+  h2 {
+    font-family: $font-display;
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faqItem {
+  @include card-surface;
+  overflow: hidden;
+}
+
+.faqTrigger {
+  width: 100%;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+
+  svg {
+    color: $text-muted;
+    transition: transform $transition-fast;
+  }
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: $text-secondary;
+  line-height: 1.65;
+}
