@@ -1,0 +1,337 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.wrapper {
+  @include container;
+  padding-top: 32px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.badge {
+  @include mono-label;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.025em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeframeGroup {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-elevated;
+}
+
+.tfBtn {
+  padding: 6px 11px;
+  border-radius: 4px;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-muted;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.tfActive {
+  background: $accent-white;
+  color: $bg-primary;
+  font-weight: 600;
+}
+
+.exportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  background: $bg-elevated;
+  font-size: 13px;
+  color: $text-primary;
+
+  &:hover {
+    background: $bg-surface;
+  }
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpiCard {
+  @include card-surface;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpiLabel {
+  font-size: 12.5px;
+  color: $text-muted;
+}
+
+.kpiValue {
+  font-family: $font-display;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.kpiDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: $font-mono;
+  font-size: 11.5px;
+  color: $accent-emerald;
+}
+
+.chartCard,
+.ledgerCard {
+  @include card-surface;
+  padding: 24px;
+}
+
+.chartHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+
+  p {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.telemetryBox {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-surface;
+  font-family: $font-mono;
+
+  span {
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  strong {
+    font-size: 16px;
+    color: $text-primary;
+  }
+
+  small {
+    font-size: 11.5px;
+    color: $accent-emerald;
+  }
+}
+
+.svgWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.svg {
+  width: 100%;
+  min-width: 480px;
+  height: auto;
+}
+
+.chartNode {
+  cursor: pointer;
+}
+
+.ledgerHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 18px;
+  }
+}
+
+.ledgerFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  color: $text-muted;
+
+  input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: $text-primary;
+    width: 200px;
+  }
+}
+
+.statusPills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $text-muted;
+}
+
+.pillBtn {
+  padding: 5px 10px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: capitalize;
+  color: $text-secondary;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+}
+
+.pillActive {
+  background: $accent-white;
+  color: $bg-primary;
+  border-color: $accent-white;
+  font-weight: 600;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+
+  th,
+  td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid $border-subtle;
+    white-space: nowrap;
+  }
+
+  th {
+    font-family: $font-mono;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $text-muted;
+  }
+
+  tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+}
+
+.sortBtn {
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: $text-secondary;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 12.5px;
+}
+
+.planTag {
+  font-family: $font-mono;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  color: $text-secondary;
+}
+
+.statusBadge {
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: $radius-pill;
+}
+
+.status_paid {
+  background: rgba(52, 211, 153, 0.14);
+  color: $accent-emerald;
+}
+
+.status_pending {
+  background: rgba(251, 191, 36, 0.14);
+  color: $accent-amber;
+}
+
+.status_refunded {
+  background: rgba(251, 113, 133, 0.14);
+  color: $accent-rose;
+}

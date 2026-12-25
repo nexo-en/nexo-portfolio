@@ -1,0 +1,308 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.wrapper {
+  @include container;
+  padding-top: 32px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.badge {
+  @include mono-label;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.025em;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  background: $bg-elevated;
+  font-size: 13px;
+  color: $text-secondary;
+
+  &:hover {
+    color: $text-primary;
+    background: $bg-surface;
+  }
+}
+
+.toolbar {
+  @include card-surface;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.createForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  select {
+    padding: 9px 12px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-size: 13px;
+    color: $text-primary;
+  }
+}
+
+.titleInput {
+  flex: 1 1 240px;
+  padding: 9px 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  font-size: 13.5px;
+  outline: none;
+
+  &:focus {
+    border-color: $border-strong;
+  }
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: $radius-sm;
+  background: $accent-white;
+  color: $bg-primary;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid $border-subtle;
+}
+
+.searchBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  color: $text-muted;
+
+  input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: $text-primary;
+  }
+}
+
+.priorityPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 5px 10px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 11px;
+  text-transform: capitalize;
+  color: $text-secondary;
+}
+
+.pillActive {
+  background: $accent-white;
+  color: $bg-primary;
+  border-color: $accent-white;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+
+  @include respond-below($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  background: $bg-elevated;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  padding: 14px;
+  min-height: 360px;
+  transition: border-color $transition-fast, background-color $transition-fast;
+}
+
+.columnOver {
+  border-color: $border-strong;
+  background: $bg-surface;
+}
+
+.colHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: $font-display;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.colCount {
+  font-family: $font-mono;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: $radius-pill;
+  background: $bg-surface;
+  color: $text-secondary;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  padding: 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  cursor: grab;
+  transition: border-color $transition-fast, transform $transition-fast;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+}
+
+.cardDragging {
+  opacity: 0.45;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.priority {
+  font-family: $font-mono;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: $radius-pill;
+}
+
+.pr_urgent {
+  background: rgba(251, 113, 133, 0.16);
+  color: $accent-rose;
+}
+
+.pr_high {
+  background: rgba(251, 191, 36, 0.15);
+  color: $accent-amber;
+}
+
+.pr_medium {
+  background: rgba(56, 189, 248, 0.14);
+  color: $accent-sky;
+}
+
+.pr_low {
+  background: rgba(161, 161, 170, 0.14);
+  color: $text-secondary;
+}
+
+.cardTitle {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: $text-primary;
+  margin-bottom: 12px;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: $bg-surface;
+  color: $text-secondary;
+}
+
+.cardActions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.iconBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+
+  &:hover {
+    background: $bg-surface;
+    color: $text-primary;
+  }
+}

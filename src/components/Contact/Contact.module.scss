@@ -1,0 +1,211 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding: 88px 0;
+  border-top: 1px solid $border-subtle;
+
+  @include respond-below($bp-md) {
+    padding: 64px 0;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: start;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.eyebrow {
+  @include mono-label;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: $text-secondary;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.directBlock {
+  padding-top: 24px;
+  border-top: 1px solid $border-subtle;
+}
+
+.directLabel {
+  @include mono-label;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.directActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.channelLink,
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  background: $bg-elevated;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  color: $text-primary;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    background: $bg-surface;
+  }
+}
+
+.formCard {
+  @include card-surface;
+  padding: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-size: 14px;
+    color: $text-primary;
+    outline: none;
+    transition: border-color $transition-fast;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      border-color: $border-strong;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: $radius-sm;
+  background: $accent-white;
+  color: $bg-primary;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.92;
+  }
+}
+
+.successState {
+  padding: 24px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 20px;
+  }
+
+  p {
+    max-width: 380px;
+    font-size: 14px;
+    color: $text-secondary;
+  }
+}
+
+.successIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.14);
+  color: $accent-emerald;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resetBtn {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  font-size: 13px;
+  color: $text-primary;
+
+  &:hover {
+    background: $bg-surface;
+  }
+}
+
+.footer {
+  border-top: 1px solid $border-subtle;
+  padding: 28px 0;
+}
+
+.footerInner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-muted;
+}

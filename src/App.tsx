@@ -1,0 +1,70 @@
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { Contact } from './components/Contact/Contact';
+import { Engineering } from './components/Engineering/Engineering';
+import { Hero } from './components/Hero/Hero';
+import { Navbar } from './components/Navbar/Navbar';
+import { Projects } from './components/Projects/Projects';
+import { LinearityDemo } from './demos/LinearityDemo';
+import { NordCraftDemo } from './demos/NordCraftDemo';
+import { PulseMetricsDemo } from './demos/PulseMetricsDemo';
+import { useHashRoute } from './hooks/useHashRoute';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { translations, type Locale } from './i18n/translations';
+import styles from './App.module.scss';
+
+const REPO_MAP = {
+  pulsemetrics: 'https://github.com/nexo-en/pulsemetrics-dashboard',
+  linearity: 'https://github.com/nexo-en/linearity-kanban',
+  nordcraft: 'https://github.com/nexo-en/nordcraft-studio',
+} as const;
+
+export function App() {
+  const [locale, setLocale] = useLocalStorage<Locale>('nexo-portfolio-locale', 'en');
+  const { route, navigate } = useHashRoute();
+  const t = translations[locale];
+
+  if (route !== 'home') {
+    return (
+      <div className={styles.demoShell}>
+        <header className={styles.demoBar}>
+          <div className={styles.demoBarInner}>
+            <button type="button" className={styles.backBtn} onClick={() => navigate('home')}>
+              <ArrowLeft size={15} />
+              <span>{t.demoBar.back}</span>
+            </button>
+
+            <span className={styles.demoPill}>{t.demoBar.interactiveMode}</span>
+
+            <a
+              href={REPO_MAP[route]}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.repoLink}
+            >
+              <span>{t.demoBar.viewRepo}</span>
+              <ExternalLink size={14} />
+            </a>
+          </div>
+        </header>
+
+        <main>
+          {route === 'pulsemetrics' && <PulseMetricsDemo />}
+          {route === 'linearity' && <LinearityDemo />}
+          {route === 'nordcraft' && <NordCraftDemo />}
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Navbar locale={locale} onLocaleChange={setLocale} t={t.nav} />
+      <main>
+        <Hero t={t.hero} />
+        <Projects t={t.projects} onOpenDemo={navigate} />
+        <Engineering t={t.engineering} processT={t.process} />
+        <Contact t={t.contact} footerT={t.footer} />
+      </main>
+    </>
+  );
+}

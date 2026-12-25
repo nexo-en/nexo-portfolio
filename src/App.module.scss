@@ -1,0 +1,61 @@
+@use './styles/tokens' as *;
+@use './styles/mixins' as *;
+
+.demoShell {
+  min-height: 100vh;
+}
+
+.demoBar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid $border-subtle;
+  @include glass-panel;
+}
+
+.demoBarInner {
+  @include container;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-medium;
+  background: $bg-elevated;
+  font-size: 13px;
+  color: $text-primary;
+
+  &:hover {
+    background: $bg-surface;
+  }
+}
+
+.demoPill {
+  @include mono-label;
+  color: $accent-emerald;
+
+  @include respond-below($bp-sm) {
+    display: none;
+  }
+}
+
+.repoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-secondary;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
