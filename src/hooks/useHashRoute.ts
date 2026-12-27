@@ -5,6 +5,8 @@ export type DemoRoute =
   | 'aether'
   | 'velour'
   | 'kinetix'
+  | 'obsidian'
+  | 'solace'
   | 'pulsemetrics'
   | 'linearity'
   | 'nordcraft';
@@ -14,6 +16,8 @@ function parseHash(): DemoRoute {
   if (hash === 'demo/aether') return 'aether';
   if (hash === 'demo/velour') return 'velour';
   if (hash === 'demo/kinetix') return 'kinetix';
+  if (hash === 'demo/obsidian') return 'obsidian';
+  if (hash === 'demo/solace') return 'solace';
   if (hash === 'demo/pulsemetrics') return 'pulsemetrics';
   if (hash === 'demo/linearity') return 'linearity';
   if (hash === 'demo/nordcraft') return 'nordcraft';

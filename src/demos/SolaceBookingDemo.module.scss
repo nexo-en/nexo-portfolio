@@ -1,0 +1,348 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include container;
+  padding-top: 32px;
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero {
+  @include card-surface;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.05), transparent 45%),
+    $bg-elevated;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  @include mono-label;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  max-width: 640px;
+  font-size: 15.5px;
+  color: $text-secondary;
+  margin-bottom: 20px;
+}
+
+.metaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-muted;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.suiteList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.suiteCard {
+  @include card-surface;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.suiteActive {
+  border-color: $accent-white;
+  background: #141418;
+}
+
+.suiteVisual {
+  height: 128px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.sizeBadge,
+.priceBadge {
+  font-family: $font-mono;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid $border-subtle;
+}
+
+.suiteBody {
+  padding: 18px 20px;
+}
+
+.suiteHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 20px;
+  }
+
+  span {
+    font-family: $font-mono;
+    font-size: 11.5px;
+    color: $text-muted;
+  }
+}
+
+.view {
+  font-size: 13.5px;
+  color: $text-secondary;
+  margin-bottom: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  span {
+    font-family: $font-mono;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    color: $text-secondary;
+  }
+}
+
+.bookingCard {
+  @include card-surface;
+  padding: 24px;
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bookEyebrow {
+  @include mono-label;
+  display: block;
+}
+
+.bookSuite {
+  font-family: $font-display;
+  font-size: 21px;
+  margin-top: -10px;
+}
+
+.controlRow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: $text-secondary;
+
+      strong {
+        color: $text-primary;
+      }
+    }
+
+    input[type='range'] {
+      width: 100%;
+      accent-color: $accent-white;
+      cursor: pointer;
+    }
+  }
+}
+
+.guestPills {
+  display: flex;
+  gap: 6px;
+
+  button {
+    width: 36px;
+    height: 32px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-family: $font-mono;
+    font-size: 12px;
+  }
+}
+
+.guestActive {
+  background: $accent-white !important;
+  color: $bg-primary !important;
+  border-color: $accent-white !important;
+  font-weight: 600;
+}
+
+.extrasBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extraBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  text-align: left;
+  font-size: 13px;
+}
+
+.extraActive {
+  border-color: $border-strong;
+  background: $bg-surface;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid $border-medium;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $bg-primary;
+
+  .extraActive & {
+    background: $accent-white;
+    border-color: $accent-white;
+  }
+}
+
+.extraLabel {
+  flex: 1;
+}
+
+.extraPrice {
+  font-family: $font-mono;
+  font-size: 11.5px;
+  color: $text-muted;
+}
+
+.breakdown {
+  padding: 14px 0;
+  border-top: 1px solid $border-subtle;
+  border-bottom: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: $text-secondary;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.totalRow {
+  padding-top: 8px;
+  border-top: 1px solid $border-subtle;
+  color: $text-primary !important;
+  font-size: 16px;
+
+  strong {
+    font-family: $font-display;
+    font-size: 22px;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  input {
+    padding: 10px 12px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-size: 13.5px;
+    outline: none;
+
+    &:focus {
+      border-color: $border-strong;
+    }
+  }
+
+  button {
+    padding: 12px;
+    border-radius: $radius-sm;
+    background: $accent-white;
+    color: $bg-primary;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.bookedBox {
+  padding: 14px;
+  border-radius: $radius-sm;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: $accent-emerald;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+
+  button {
+    align-self: flex-start;
+    color: $text-primary;
+    text-decoration: underline;
+    font-size: 12px;
+  }
+}

@@ -8,7 +8,9 @@ import { AetherFintechDemo } from './demos/AetherFintechDemo';
 import { KinetixAiDemo } from './demos/KinetixAiDemo';
 import { LinearityDemo } from './demos/LinearityDemo';
 import { NordCraftDemo } from './demos/NordCraftDemo';
+import { ObsidianTerminalDemo } from './demos/ObsidianTerminalDemo';
 import { PulseMetricsDemo } from './demos/PulseMetricsDemo';
+import { SolaceBookingDemo } from './demos/SolaceBookingDemo';
 import { VelourEcommerceDemo } from './demos/VelourEcommerceDemo';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -19,6 +21,8 @@ const REPO_MAP = {
   aether: 'https://github.com/nexo-en/aether-fintech',
   velour: 'https://github.com/nexo-en/velour-ecommerce',
   kinetix: 'https://github.com/nexo-en/kinetix-ai-saas',
+  obsidian: 'https://github.com/nexo-en/obsidian-crypto-terminal',
+  solace: 'https://github.com/nexo-en/solace-hotel-booking',
   pulsemetrics: 'https://github.com/nexo-en/pulsemetrics-dashboard',
   linearity: 'https://github.com/nexo-en/linearity-kanban',
   nordcraft: 'https://github.com/nexo-en/nordcraft-studio',
@@ -57,6 +61,8 @@ export function App() {
           {route === 'aether' && <AetherFintechDemo />}
           {route === 'velour' && <VelourEcommerceDemo />}
           {route === 'kinetix' && <KinetixAiDemo />}
+          {route === 'obsidian' && <ObsidianTerminalDemo />}
+          {route === 'solace' && <SolaceBookingDemo />}
           {route === 'pulsemetrics' && <PulseMetricsDemo />}
           {route === 'linearity' && <LinearityDemo />}
           {route === 'nordcraft' && <NordCraftDemo />}

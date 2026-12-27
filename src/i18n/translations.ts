@@ -11,7 +11,7 @@ export interface ProjectItem {
   stack: string[];
   metrics: string;
   repoUrl: string;
-  demoRoute?: 'aether' | 'velour' | 'kinetix' | 'pulsemetrics' | 'linearity' | 'nordcraft';
+  demoRoute?: 'aether' | 'velour' | 'kinetix' | 'obsidian' | 'solace' | 'pulsemetrics' | 'linearity' | 'nordcraft';
   externalDemoUrl?: string;
 }
 
@@ -99,7 +99,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       titleLine2: 'Sharp interfaces.',
       subtitle:
         'I build pixel-accurate Figma-to-code sites, luxury e-commerce storefronts, and high-performance React & TypeScript SaaS applications using modular SCSS design systems.',
-      primaryCta: 'Explore 6 Live Demos',
+      primaryCta: 'Explore 8 Live Demos',
       secondaryCta: 'Start a Project',
       stats: [
         { value: '100%', label: 'Strict TypeScript' },
@@ -119,7 +119,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       sourceCode: 'GitHub Repo',
       architectureLabel: 'Architecture',
       filters: [
-        { id: 'all', label: 'All (7)' },
+        { id: 'all', label: 'All (9)' },
         { id: 'figma', label: 'Figma to Code' },
         { id: 'ecommerce', label: 'E-Commerce' },
         { id: 'saas', label: 'SaaS & Apps' },
@@ -166,6 +166,34 @@ export const translations: Record<Locale, TranslationSchema> = {
           metrics: 'Live API playground · Interactive volume pricing',
           repoUrl: 'https://github.com/nexo-en/kinetix-ai-saas',
           demoRoute: 'kinetix',
+        },
+        {
+          id: 'obsidian',
+          title: 'Obsidian DEX — Real-Time Crypto Orderbook Terminal',
+          category: 'Web3 / FinTech Terminal',
+          filterGroup: 'saas',
+          summary:
+            'Low-latency spot trading interface featuring live simulated price ticks across BTC/ETH/SOL, interactive depth orderbook (click price to autofill limit ticket), SVG sparkline feed, and instant order execution table.',
+          architectureNote:
+            'Isolated streaming tick state, zero-jank CSS depth bars, strict order math, and responsive 3-pane trading grid.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Orderbook UI'],
+          metrics: 'Live orderbook depth · Limit & Market execution',
+          repoUrl: 'https://github.com/nexo-en/obsidian-crypto-terminal',
+          demoRoute: 'obsidian',
+        },
+        {
+          id: 'solace',
+          title: 'Solace Sanctuary — Luxury Hospitality & Booking',
+          category: 'Figma to Code · Hospitality',
+          filterGroup: 'figma',
+          summary:
+            'Editorial boutique alpine resort website with interactive suite comparison, dynamic nights & guest capacity controls, curated wellness rituals selector, itemized resort pricing, and instant reservation hold.',
+          architectureNote:
+            'Pure reactive reservation calculator decoupled from presentation cards with crisp Figma editorial spacing.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Booking Flow'],
+          metrics: 'Dynamic stay pricing · Editorial luxury UX',
+          repoUrl: 'https://github.com/nexo-en/solace-hotel-booking',
+          demoRoute: 'solace',
         },
         {
           id: 'pulsemetrics',
@@ -331,7 +359,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       titleLine2: 'Чіткі інтерфейси.',
       subtitle:
         'Виконую pixel-perfect верстку з Figma, створюю преміальні інтернет-магазини, SaaS-платформи й дашборди на React, TypeScript та модульному SCSS.',
-      primaryCta: 'Відкрити 6 живих демо',
+      primaryCta: 'Відкрити 8 живих демо',
       secondaryCta: 'Обговорити проєкт',
       stats: [
         { value: '100%', label: 'Строгий TypeScript' },
@@ -351,7 +379,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       sourceCode: 'Код на GitHub',
       architectureLabel: 'Архітектура',
       filters: [
-        { id: 'all', label: 'Усі (7)' },
+        { id: 'all', label: 'Усі (9)' },
         { id: 'figma', label: 'Верстка з Figma' },
         { id: 'ecommerce', label: 'E-Commerce' },
         { id: 'saas', label: 'SaaS і Застосунки' },
@@ -398,6 +426,34 @@ export const translations: Record<Locale, TranslationSchema> = {
           metrics: 'Інтерактивний API-блок · Калькулятор тарифів',
           repoUrl: 'https://github.com/nexo-en/kinetix-ai-saas',
           demoRoute: 'kinetix',
+        },
+        {
+          id: 'obsidian',
+          title: 'Obsidian DEX — Крипто-термінал і стакан ордерів',
+          category: 'Web3 / FinTech Термінал',
+          filterGroup: 'saas',
+          summary:
+            'Торговий інтерфейс із живим оновленням цін BTC/ETH/SOL, інтерактивним стаканом глибини ринку (клік по ціні підставляє її в ордер), SVG-графіком та миттєвим виконанням Limit/Market ордерів.',
+          architectureNote:
+            'Ізольований потік оновлень ціни, плавні CSS-шкали глибини, строга математика ордерів та адаптивна 3-колонкова сітка.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Orderbook UI'],
+          metrics: 'Живий стакан · Limit і Market ордери',
+          repoUrl: 'https://github.com/nexo-en/obsidian-crypto-terminal',
+          demoRoute: 'obsidian',
+        },
+        {
+          id: 'solace',
+          title: 'Solace Sanctuary — Люксовий бутік-готель і бронювання',
+          category: 'Верстка з Figma · Hospitality',
+          filterGroup: 'figma',
+          summary:
+            'Преміальний сайт альпійського курорту з інтерактивним вибором люксів, контролем кількості ночей і гостей, додатковими wellness-ритуалами та живим деталізованим розрахунком бронювання.',
+          architectureNote:
+            'Реактивний калькулятор проживання відокремлений від UI-карток, редакційна сітка за стандартами Figma.',
+          stack: ['React 19', 'TypeScript', 'SCSS Modules', 'Booking Flow'],
+          metrics: 'Динамічний розрахунок · Люксовий UX',
+          repoUrl: 'https://github.com/nexo-en/solace-hotel-booking',
+          demoRoute: 'solace',
         },
         {
           id: 'pulsemetrics',
